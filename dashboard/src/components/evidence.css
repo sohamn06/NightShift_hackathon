@@ -1,0 +1,27 @@
+#verification { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#verification article { padding: 24px; }
+#verification dl { margin: 16px 0; }
+#verification dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; }
+#verification dl div + div, .files > div + div { border-top: 1px solid var(--line); }
+dt, .files span { color: var(--body); }
+#verification dd { font-weight: 550; text-align: right; }
+#verification p { color: var(--body); font-size: 13px; }
+.files > div { display: grid; grid-template-columns: 30% 1fr auto; align-items: center; padding: 14px 20px; gap: 16px; }
+.files > div > div { display: flex; align-items: center; gap: 12px; }
+.files > div > div:last-child { gap: 24px; font-size: 13px; }
+.files > div > div:first-child svg { color: var(--muted); }
+.files select { font: 13px var(--mono); }
+@media (max-width: 820px) {
+  #verification { grid-template-columns: 1fr; }
+  .files > div { grid-template-columns: 1fr auto; gap: 4px; }
+  .files span { grid-column: 1; font-size: 13px; }
+  .files > div > div:last-child { grid-area: 1 / 2 / 3; }
+}
+@media (max-width: 540px) {
+  #verification article, .files > div { padding: 16px; }
+  #verification dl { font-size: 13px; }
+  #verification dl div { gap: 8px; }
+  #verification dd { max-width: 53%; }
+  .files > div { grid-template-columns: 1fr; }
+  .files > div > div:last-child { grid-area: auto; margin-top: 6px; }
+}
