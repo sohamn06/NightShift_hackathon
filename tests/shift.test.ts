@@ -232,12 +232,49 @@ test('bounded retries block repeated Scout failure without calling Repair', asyn
   assert.equal(s.operation, 'idle');
 });
 
-test('CI has a main push trigger and a mandatory quality gate', () => {
-  const workflow = parse(readFileSync('.github/workflows/ci.yml', 'utf8'));
-  assert.deepEqual(workflow.on.push.branches, ['main']);
-  assert.equal(workflow.permissions.contents, 'read');
-  const scan = workflow.jobs.verify.steps.at(-1);
+const workflow = parse(readFileSync('.github/workflows/ci.yml', 'utf8'));
+const verify = workflow.jobs.verify;
+
+test('CI fails fork PRs before checkout or any secret-bearing step', () => {
+  assert.deepEqual(workflow.on, { push: { branches: ['main'] }, pull_request: { branches: ['main'] } });
+  assert.deepEqual(workflow.permissions, { contents: 'read' });
+  assert.equal(workflow.env, undefined);
+  assert.equal(verify.env, undefined);
+  const [guard, config, checkout] = verify.steps;
+  assert.equal(
+    guard.if,
+    "github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository",
+  );
+  assert.equal(guard.env, undefined);
+  assert.match(guard.run, /^exit 1$/m);
+  assert.match(checkout.uses, /^actions\/checkout@/);
+  assert.equal(checkout.with['persist-credentials'], false);
+  assert.equal(checkout.with.ref, '${{ github.event.pull_request.head.sha || github.sha }}');
+  assert.deepEqual(config.env, {
+    PROJECT: '${{ vars.SONAR_PROJECT_KEY }}',
+    ORG: '${{ vars.SONAR_ORGANIZATION }}',
+    SONAR_TOKEN: '${{ secrets.SONAR_TOKEN }}',
+  });
+  assert.ok(config.run.includes('[ -z "$PROJECT" ] || [ -z "$ORG" ] || [ -z "$SONAR_TOKEN" ]'));
+  assert.match(config.run, /^\s*exit 1$/m);
+});
+
+test('CI requires coverage, analysis and the quality gate on main pushes and trusted PRs', () => {
+  assert.equal(verify.if, undefined);
+  assert.equal(verify['continue-on-error'], undefined);
+  for (const [index, step] of verify.steps.entries()) {
+    assert.equal(step['continue-on-error'], undefined);
+    if (index !== 0) assert.equal(step.if, undefined);
+    if (index !== 1 && index !== verify.steps.length - 1)
+      assert.doesNotMatch(JSON.stringify(step), /secrets\./);
+  }
+  const scan = verify.steps.at(-1);
+  assert.equal(verify.steps.at(-3).run, 'npm run coverage');
+  assert.equal(verify.steps.at(-2).run, 'test -s lcov.info');
   assert.match(scan.uses, /^SonarSource\/sonarqube-scan-action@/);
-  assert.equal(scan['continue-on-error'], undefined);
+  assert.equal(scan.env.SONAR_TOKEN, '${{ secrets.SONAR_TOKEN }}');
+  assert.ok(scan.with.args.includes('-Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}'));
+  assert.ok(scan.with.args.includes('-Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}'));
+  assert.match(scan.with.args, /-Dsonar\.qualitygate\.wait=true$/);
   assert.match(readFileSync('sonar-project.properties', 'utf8'), /^sonar\.qualitygate\.wait=true\r?$/m);
 });

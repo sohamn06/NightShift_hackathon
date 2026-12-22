@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runSuite } from './fixture.ts';
+import { runGit } from './git.ts';
 
 const template = fileURLToPath(new URL('../demo/', import.meta.url));
 const file = 'dispatch.mjs';
@@ -31,9 +31,8 @@ const originals = [
 export function setupRepo(dir: string) {
   mkdirSync(dir);
   for (const name of files) writeFileSync(join(dir, name), seed(name), { flag: 'wx' });
-  const options = { cwd: dir, timeout: 15_000 };
-  execFileSync('git', ['init', '-q', '-b', 'main'], options);
-  execFileSync('git', ['add', '--', ...files], options);
+  runGit(dir, ['init', '--template=', '-q', '-b', 'main']);
+  runGit(dir, ['add', '--', ...files]);
 }
 
 export function patchRequest(failures: string[]) {
@@ -52,7 +51,7 @@ ${file}:\n${source}\n${suite}:\n${seed(suite)}`;
 export function renderPatch(output: unknown, failures: string[]) {
   const { affected } = patchRequest(failures);
   assert.ok(output && typeof output === 'object' && !Array.isArray(output), 'Invalid proposal');
-  assert.deepEqual(Object.keys(output).sort(), [...affected].sort(), 'Unexpected patch scope');
+  assert.deepEqual(new Set(Object.keys(output)), new Set(affected), 'Unexpected patch scope');
   let candidate = source;
   for (const rule of affected) {
     const line = (output as Record<string, unknown>)[rule];
@@ -68,7 +67,8 @@ export function renderPatch(output: unknown, failures: string[]) {
 
 export function inspect(dir: string, expected = source) {
   assert.ok(lstatSync(dir).isDirectory(), 'Unsafe repository path');
-  assert.deepEqual(readdirSync(dir).sort(), ['.git', ...files].sort(), 'Unexpected repository entries');
+  assert.deepEqual(new Set(readdirSync(dir)), new Set(['.git', ...files]), 'Unexpected repository entries');
+  assert.ok(lstatSync(join(dir, '.git')).isDirectory(), 'Unsafe Git directory');
   for (const name of files) {
     const path = join(dir, name);
     const info = lstatSync(path);
@@ -94,11 +94,7 @@ export function prepareCandidate(dir: string, candidate: string) {
 export function verifyCandidate(dir: string, candidate: string) {
   const run = scan(dir, candidate);
   inspect(dir, candidate);
-  const patch = execFileSync('git', ['diff', '--no-ext-diff', '--no-textconv', '--', file], {
-    cwd: dir,
-    encoding: 'utf8',
-    timeout: 15_000,
-  });
+  const patch = runGit(dir, ['diff', '--no-ext-diff', '--no-textconv', '--', file]);
   assert.ok(patch.includes('@@'), 'Expected a real diff');
   return { ...run, patch };
 }
