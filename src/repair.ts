@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { data, failureDetails, fixtures, log, regress } from './fixture.ts';
+import { runGit } from './git.ts';
 import { candidateSource, verifyScope } from './scope.ts';
 import { repairRoute, requestPatch } from './tirion.ts';
 
@@ -52,21 +52,21 @@ writeFileSync(join(verification, 'expiry.mjs'), candidate, { flag: 'wx' });
 copyFileSync(join(fixtures, 'regression.mjs'), join(verification, 'regression.mjs'));
 verifyScope(verification);
 log('patch.applied', { id, replacement: output.replacement });
-const diff = spawnSync(
-  'git',
+const diff = runGit(
+  verification,
   [
     'diff',
     '--no-index',
     '--no-ext-diff',
+    '--no-textconv',
     '--',
     join(fixtures, 'expiry.mjs'),
     join(verification, 'expiry.mjs'),
   ],
-  { encoding: 'utf8', timeout: 10_000 },
+  1, // git diff --no-index returns one only when the files differ.
 );
-if (diff.error) throw diff.error;
-assert.equal(diff.status, 1, 'Expected a nonempty Git diff');
-const patch = '--- a/expiry.mjs\n+++ b/expiry.mjs\n' + diff.stdout.slice(diff.stdout.indexOf('@@'));
+assert.ok(diff.includes('@@'), 'Expected a nonempty Git diff');
+const patch = '--- a/expiry.mjs\n+++ b/expiry.mjs\n' + diff.slice(diff.indexOf('@@'));
 writeFileSync(join(evidence, 'candidate.patch'), patch);
 console.log(patch);
 const after = regress(verification);

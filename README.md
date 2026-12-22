@@ -6,6 +6,8 @@ Milestone 1.5: an overnight reliability worker for the WeMakeDevs Night Shift Ha
 
 No ChatGPT subscription, hosted model key or GitHub account is required for the local demo. Install Node.js 24 (tested on 24.21), npm, Git, Ollama and the Tirion CLI (tested on 0.5.0.983). Use the project root. Start Ollama locally at `http://localhost:11434` (run `ollama serve` in another terminal if the Ollama app is not already running). The initial model and npm downloads need internet access.
 
+NightGuard runs Git directly from `C:\Program Files\Git\cmd\git.exe` on Windows or `/usr/bin/git` on Linux. Install Git in that system location, not just on `PATH`. The executable must be a regular file at its canonical path. On Linux, the file, `/usr/bin` and `/usr` must be root-owned and not writable by group or others. On Windows, protect the installation with the standard Program Files permissions. Preflight blocks the shift if that Git cannot be used. Other prerequisites, including Ollama and Tirion, still require a trusted `PATH`.
+
 ```sh
 ollama pull qwen3.5:4b
 ollama list
@@ -92,6 +94,6 @@ The probes are independent. A successful probe exits 0; an absent integration is
 
 `.github/workflows/ci.yml` runs `npm ci`, strict type checking and `npm run coverage` for PRs to `main` and pushes to `main`. Offline tests use named test adapters instead of live model calls and isolated disposable ledgers. The Node LCOV reporter covers loaded modules, so its aggregate is not a SonarQube verdict. `src/` is application code; `tests/`, `demo/` and `fixtures/` are tests and test inputs.
 
-For the main push job, bind the GitHub repository to SonarQube Cloud, choose CI-based analysis, configure repository variables `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY` and secret `SONAR_TOKEN`, then review the first real main scan. Missing configuration or a failed quality gate fails the job. PR jobs do not receive the scanner secret. The official gate is not a local pass, and branch protection must be configured separately. No system settings, remotes or credentials are provisioned by these scripts.
+Bind the repository to SonarQube Cloud using CI-based analysis. Set Actions variables `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY` and secret `SONAR_TOKEN`. Pushes to `main` and same-repository PRs targeting `main` require analysis and a passing quality gate. Missing configuration, a failed scan or a failed gate fails `verify`. Fork PRs fail before checkout or any secret-bearing step. Keep fork secrets disabled in GitHub; review external changes before placing them on a trusted repository branch. Configure branch protection separately to require `verify` before merging.
 
 License: [MIT](LICENSE).

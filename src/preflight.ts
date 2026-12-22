@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { statfsSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { duration } from './cli.ts';
+import { runGit } from './git.ts';
 import { acquire, Ledger } from './ledger.ts';
 import { repairRoute } from './tirion.ts';
 
@@ -11,11 +12,12 @@ function read(command: string, args: string[]) {
 }
 
 export function powerCheck(text: string, source: string, requestedMs: number) {
-  const values = [...text.matchAll(/Current\s+(AC|DC)\s+Power Setting Index:\s*0x([0-9a-f]+)/gi)];
-  const seconds = (kind: string) => Number.parseInt(values.find((m) => m[1] === kind)?.[2] ?? '', 16);
+  const values = [...text.matchAll(/Current\s+(AC|DC)\s+Power Setting Index:\s*0x([0-9a-f]{1,8})(?=\s|$)/gi)];
+  const seconds = (kind: string) =>
+    Number.parseInt(values.find((m) => m[1]?.toUpperCase() === kind)?.[2] ?? '', 16);
   const ac = seconds('AC');
   const battery = seconds('DC');
-  const active = source === 'Online' ? ac : source === 'Offline' ? battery : NaN;
+  const active = source === 'Online' ? ac : source === 'Offline' ? battery : Number.NaN;
   return { ac, battery, safe: active === 0 || active * 1000 > requestedMs };
 }
 
@@ -28,8 +30,13 @@ export function preflight(store: Ledger, requestedMs: number, resume = false) {
       : ['Hosted Tirion authentication and quota are not tested by the version check.'];
   const node = process.versions.node;
   if (Number(node.split('.')[0]) < 24) blockers.push('Node 24 or later required');
-  const git = read('git', ['--version']);
-  if (!git) blockers.push('Git unavailable');
+  let git = '';
+  try {
+    git = runGit(store.root, ['--version']).trim();
+  } catch {
+    // A missing, unsafe or unlaunchable installation blocks the shift; never fall back to PATH.
+  }
+  if (!/^git version \d/.test(git)) blockers.push('Trusted Git unavailable or unsafe');
   const tirion = read('tirion', ['--version']);
   if (!tirion) blockers.push('Tirion CLI unavailable');
   const qwen = /^qwen3\.5:4b\s/m.test(read('ollama', ['list']));
