@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: pickupClosed offset -1
+ok 1 - pickupClosed offset -1
+  ---
+  duration_ms: 0.7905
+  type: 'test'
+  ...
+# Subtest: pickupClosed offset 0
+ok 2 - pickupClosed offset 0
+  ---
+  duration_ms: 0.1111
+  type: 'test'
+  ...
+# Subtest: pickupClosed offset 1
+ok 3 - pickupClosed offset 1
+  ---
+  duration_ms: 0.1217
+  type: 'test'
+  ...
+# Subtest: fitsInVan offset -1
+ok 4 - fitsInVan offset -1
+  ---
+  duration_ms: 0.1065
+  type: 'test'
+  ...
+# Subtest: fitsInVan offset 0
+ok 5 - fitsInVan offset 0
+  ---
+  duration_ms: 0.0955
+  type: 'test'
+  ...
+# Subtest: fitsInVan offset 1
+ok 6 - fitsInVan offset 1
+  ---
+  duration_ms: 0.0639
+  type: 'test'
+  ...
+# Subtest: canRetry offset -1
+ok 7 - canRetry offset -1
+  ---
+  duration_ms: 0.0884
+  type: 'test'
+  ...
+# Subtest: canRetry offset 0
+ok 8 - canRetry offset 0
+  ---
+  duration_ms: 0.0688
+  type: 'test'
+  ...
+# Subtest: canRetry offset 1
+ok 9 - canRetry offset 1
+  ---
+  duration_ms: 0.0981
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1438.8864

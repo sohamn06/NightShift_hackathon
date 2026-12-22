@@ -1,0 +1,42 @@
+name: NightGuard CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run coverage
+      - run: test -s lcov.info
+      - name: Require SonarQube Cloud configuration
+        if: github.event_name == 'push'
+        env:
+          PROJECT: ${{ vars.SONAR_PROJECT_KEY }}
+          ORG: ${{ vars.SONAR_ORGANIZATION }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          test -n "$PROJECT" && test -n "$ORG" && test -n "$SONAR_TOKEN"
+      - name: SonarQube Cloud analysis and quality gate
+        if: github.event_name == 'push'
+        uses: SonarSource/sonarqube-scan-action@v7
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >-
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}

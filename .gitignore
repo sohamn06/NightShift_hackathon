@@ -1,0 +1,13 @@
+.omega/
+.nightguard/
+.tirion/
+.agents/
+node_modules/
+dist/
+coverage/
+/lcov.info
+.scannerwork/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

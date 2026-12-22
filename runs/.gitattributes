@@ -1,0 +1,2 @@
+# Keep exported evidence byte-identical across checkouts, including on Windows.
+65f07374-c115-480f-bc7d-ace7bbafe3f1/** -text

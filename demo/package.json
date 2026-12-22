@@ -1,0 +1,6 @@
+{
+  "name": "parcel-dispatch",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test dispatch.test.mjs" }
+}
