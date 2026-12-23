@@ -10,7 +10,7 @@
   display: inline-flex;
   padding: 4px;
   gap: 4px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
 }
@@ -25,11 +25,11 @@
 .view-switch button:hover {
   text-decoration: none;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--elevated);
 }
 .view-switch button[aria-pressed='true'] {
   background: var(--accent);
-  color: white;
+  color: var(--accent-text);
 }
 .view-hint {
   font-size: 13px;
@@ -37,11 +37,11 @@
 }
 .state.error {
   color: var(--red);
-  background: #fef2f2;
+  background: var(--badge-error-bg);
 }
 .state.info {
   color: var(--accent);
-  background: #eff6ff;
+  background: var(--badge-info-bg);
 }
 .state {
   white-space: nowrap;
@@ -137,7 +137,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 20px;
-  background: #fafbfc;
+  background: var(--elevated);
   border: 1px solid var(--line);
   border-radius: 8px 8px 0 0;
   font-size: 13px;

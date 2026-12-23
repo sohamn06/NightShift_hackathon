@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, ChevronDown, Layers } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Layers, Moon, Sun } from 'lucide-react'
 import { parseIndex, parsePhase2, repository } from './data/parser'
 import type { Report } from './data/types'
 import { Resource } from './components/Resource'
@@ -12,6 +12,19 @@ import { SonarReport } from './components/SonarReport'
 import './components/sonar.css'
 
 type View = 'overnight' | 'sonar'
+type Theme = 'light' | 'dark'
+
+const THEME_KEY = 'nightguard-theme'
+
+function initialTheme(): Theme {
+  try {
+    const saved = localStorage.getItem(THEME_KEY)
+    if (saved === 'dark' || saved === 'light') return saved
+  } catch {
+    // ignore storage errors
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
 
 const sectionsByView: Record<View, string[]> = {
   overnight: ['Overview', 'Repairs', 'Execution', 'Verification', 'Evidence'],
@@ -54,8 +67,37 @@ function Navigation({ view }: { view: View }) {
 
 function Dashboard({ reports }: { reports: Report[] }) {
   const [view, setView] = useState<View>(initialView)
+  const [theme, setTheme] = useState<Theme>(initialTheme)
   const [index, select] = useState(0)
   const report = reports[index]
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+  }, [theme])
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = (event: MediaQueryListEvent) => {
+      try {
+        if (localStorage.getItem(THEME_KEY)) return
+      } catch {
+        // ignore storage errors
+      }
+      setTheme(event.matches ? 'dark' : 'light')
+    }
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    try {
+      localStorage.setItem(THEME_KEY, next)
+    } catch {
+      // ignore storage errors
+    }
+  }
 
   const switchView = (next: View) => {
     setView(next)
@@ -72,14 +114,26 @@ function Dashboard({ reports }: { reports: Report[] }) {
     <header><div className="wrap bar">
       <a className="brand" href="#overview"><img src="/shield.svg" alt="" width="28" height="28" />NightGuard</a>
       <Navigation view={view} />
-      {view === 'overnight' && report && (
-        <label className="run-select"><Layers size={15} />
-          <select value={index} aria-label="Select report run" title={report.summary.id} onChange={e => select(Number(e.target.value))}>
-            {reports.map(({ summary }, i) => <option key={summary.id} value={i}>Run {summary.id.slice(0, 8)}</option>)}
-          </select><ChevronDown size={14} />
-        </label>
-      )}
-      <a className="source" href={repository}>GitHub <ArrowUpRight size={15} /></a>
+      <div className="header-actions">
+        {view === 'overnight' && report && (
+          <label className="run-select"><Layers size={15} />
+            <select value={index} aria-label="Select report run" title={report.summary.id} onChange={e => select(Number(e.target.value))}>
+              {reports.map(({ summary }, i) => <option key={summary.id} value={i}>Run {summary.id.slice(0, 8)}</option>)}
+            </select><ChevronDown size={14} />
+          </label>
+        )}
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-pressed={theme === 'dark'}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+        </button>
+        <a className="source" href={repository}>GitHub <ArrowUpRight size={15} /></a>
+      </div>
     </div></header>
     <main className="wrap">
       <div className="view-bar">
