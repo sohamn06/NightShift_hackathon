@@ -27,7 +27,7 @@ Import the complete Git repository. Use **Root Directory** `dashboard`, **Framew
 
 ## Publishing evidence
 
-`public/evidence/` is generated and ignored. Do not put hand-authored files there. Only reviewed sanitized exports may be published. For another compatible export, review its files and manifest for public disclosure, preserve the original bytes across checkouts and add the directory ID and SHA-256 of the reviewed manifest to `approved` in `scripts/sync-evidence.mjs`. Never approve private runtime state. An unknown folder or self-authored manifest alone does not authorize publication. A digest mismatch, unexpected artifact, unsanitized data indicator or inconsistent event history stops the build.
+`public/evidence/` is generated and ignored. Do not put hand-authored files there. Only reviewed sanitized exports may be published. For another compatible export, review its files and manifest for public disclosure, preserve the original bytes across checkouts and add the directory ID and SHA-256 of the reviewed manifest to `approved` in `scripts/sync-evidence.mjs`. Never approve private runtime state. An unknown folder or self-authored manifest alone does not authorize publication. A digest mismatch, unexpected artifact, unsanitized data indicator or inconsistent event history stops the build
 
 The recovery verifier pins the reviewed manifest and validates the artifact list, hashes and recorded outcomes **before** synchronization replaces generated assets. Run `node ../recovery/verify.mjs` from `dashboard/` with Node 24 to check it independently. Do not include any private runtime directories in the build context. The recovery export is published under `/evidence/recovery/`, not added to the overnight run selector or its totals.
 
