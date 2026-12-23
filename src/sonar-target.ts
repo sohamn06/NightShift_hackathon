@@ -104,9 +104,11 @@ for (const [a,b] of [[0,0],[2,3],[-4,5],[1.5,-2],[100000,1]]) {
 }
 `;
 
+const byName = (a: string, b: string) => a.localeCompare(b, 'en');
+
 function inspectFiles(dir: string, files: Record<string, string>) {
   assert.ok(lstatSync(dir).isDirectory());
-  assert.deepEqual(readdirSync(dir).sort(), Object.keys(files).sort());
+  assert.deepEqual(readdirSync(dir).sort(byName), Object.keys(files).sort(byName));
   for (const [file, expected] of Object.entries(files)) assert.ok(regular(join(dir, file)) === expected);
 }
 
