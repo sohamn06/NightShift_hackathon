@@ -23,7 +23,7 @@ npm run preview
 
 ## Vercel
 
-Import the complete Git repository. Use **Root Directory** `dashboard`, **Framework Preset** Vite, **Install Command** `npm ci`, **Build Command** `npm run build`, **Output Directory** `dist` and Node.js 24.x. Enable **Include source files outside of the Root Directory in the Build Step** so that `../runs/` is available during the build. Alternatively keep the repository root, override install with `npm --prefix dashboard ci`, build with `npm --prefix dashboard run build`, and publish `dashboard/dist`. Do not deploy `runs/` or the repository as the static output. No environment variables, API routes or rewrites are needed.
+Import the complete Git repository. Use **Root Directory** `dashboard`, **Framework Preset** Vite, **Install Command** `npm ci`, **Build Command** `npm run build`, **Output Directory** `dist` and Node.js 24.x. Enable **Include source files outside of the Root Directory in the Build Step** so that `../runs/` and `../phase2/evidence/` are available during the build. Alternatively keep the repository root, override install with `npm --prefix dashboard ci`, build with `npm --prefix dashboard run build`, and publish `dashboard/dist`. Do not deploy `runs/`, `phase2/` or the repository as the static output. No environment variables, API routes or rewrites are needed.
 
 ## Publishing evidence
 

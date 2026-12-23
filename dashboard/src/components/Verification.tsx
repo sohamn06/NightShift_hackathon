@@ -19,7 +19,7 @@ export function Verification({ report }: { report: Report }) {
         <div><dt>Patch scope</dt><dd>{report.comparisonOnly ? 'Comparison operators only' : 'See patch'}</dd></div>
         <div><dt>Rejected safety probes</dt><dd>{s.rejectedSafetyProbes}</dd></div>
       </dl>
-      <p>Local verification only. No SonarQube gate result is attached for the demo or the NightGuard project. {!s.pilot && !s.rehearsal && !s.rejectedSafetyProbes && 'No deliberate safety probe is documented for this shift.'}</p>
+      <p>Local verification only. No SonarQube gate result is attached to this historical overnight shift; see the SonarQube Repair view for the separate Phase 2 Cloud repair. {!s.pilot && !s.rehearsal && !s.rejectedSafetyProbes && 'No deliberate safety probe is documented for this shift.'}</p>
     </article>
     <article className="panel">
       <h2><Database size={19} />Resilience</h2>

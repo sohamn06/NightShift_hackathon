@@ -11,7 +11,7 @@ function Attention({ report }: { report: Report }) {
   const needsReview = s.failedCycles > 0 || s.rejectedSafetyProbes > 0 || pending > 0 || s.next.length > 0 || s.operation !== 'verified'
   return <details className="attention" open={needsReview}>
     <summary>
-      <TriangleAlert size={19} /><strong>Attention required</strong>
+      <TriangleAlert size={19} /><strong>Duration note</strong>
       <span>Monitoring {margin >= 0 ? 'met' : 'missed'} the 6-hour requirement{s.durationMet ? ' and met' : ' but fell '}
         {!s.durationMet && <b>{seconds(s.targetMs - s.monitoredMs)} short of</b>} the {s.targetMs / 3600000}-hour target.</span>
       <ChevronDown size={17} />

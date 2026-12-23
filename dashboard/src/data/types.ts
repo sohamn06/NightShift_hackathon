@@ -101,3 +101,149 @@ export interface Report {
   cleanRescans: number
   duplicateRequests: number
 }
+
+export interface SonarAgentReceipt {
+  run: string
+  provider: string
+  tool: string
+  calls: number
+}
+
+export interface SonarCheckpoint {
+  time: string
+  id: string
+  phase: string
+  next: string[]
+}
+
+export interface SonarFinding {
+  id: string
+  rule: string
+  severity: string
+  path: string
+  line: number
+}
+
+export interface SonarAnalysis {
+  project: string
+  id: string
+  revision: string
+  gate: string
+}
+
+export interface SonarVerification {
+  passed: number
+  total: number
+  rejected: boolean
+  patchArtifact: string
+  tapArtifact: string
+}
+
+export interface SonarAttempt {
+  id: string
+  label: string
+  state: string
+  operation: 'rejected' | 'verified' | string
+  startedAt: string
+  endedAt: string
+  wallMs: number
+  analysis: SonarAnalysis
+  sourceSha256: string
+  finding: SonarFinding
+  scout: SonarAgentReceipt
+  tirion: RepairReceipt
+  proposal: { deleteLine?: string; action?: string }
+  proposalSource: string
+  rejectionReason: string | null
+  guardian: SonarAgentReceipt | null
+  verification: SonarVerification | null
+  workflow: string
+  checkpoints: SonarCheckpoint[]
+}
+
+export interface SonarCleanEngineScan {
+  id: string
+  state: string
+  operation: string
+  startedAt: string
+  endedAt: string
+  wallMs: number
+  project: string
+  analysis: SonarAnalysis
+  openIssues: number
+  scout: SonarAgentReceipt
+  workflow: string
+  checkpoints: SonarCheckpoint[]
+}
+
+export interface CloudSnapshot {
+  analysisId: string
+  revision: string
+  date: string
+  gate: string
+  openIssues: number
+  findingStatus: string
+  findingResolution?: string
+  closeDate?: string
+}
+
+export interface Phase2Dashboard {
+  schemaVersion: string
+  generatedBy: string
+  historicalOvernight: {
+    kind: 'historical_overnight'
+    note: string
+    shiftId: string
+    wallMs: number
+    monitoredMs: number
+    targetMs: number
+    sixHourRequirementMet: boolean
+    sevenHourTargetMet: boolean
+    scans: number
+    repairedCount: number
+  }
+  phase2CloudDemo: {
+    kind: 'phase2_sonar_cloud_demo'
+    note: string
+    project: string
+    finding: SonarFinding
+    revisions: {
+      baseline: string
+      repairCommit: string
+      mergeCommit: string
+    }
+    runtimeModel: {
+      scout: string
+      tirion: string
+      guardian: string
+    }
+    cloudSnapshots: {
+      preRepair: CloudSnapshot
+      postMerge: CloudSnapshot
+      verifiedAt: string
+      source: string
+    }
+    github: {
+      demoRepository: string
+      pullRequest: string
+      repairCommit: string
+      mergeCommit: string
+      prCiRun: string
+      mainCiRun: string
+    }
+    summary: {
+      demoAttempts: number
+      rejectedAttempts: number
+      verifiedAttempts: number
+      successfulShiftId: string
+      changedFiles: number
+      deletedLines: number
+      beforeTests: string
+      guardianTests: string
+      afterTests: string
+    }
+    attempts: SonarAttempt[]
+    cleanEngineScan: SonarCleanEngineScan
+    artifacts: Record<string, string>
+  }
+}

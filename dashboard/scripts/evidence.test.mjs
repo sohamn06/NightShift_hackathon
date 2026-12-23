@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
 import { summarize } from './summarize.mjs'
+import { validatePhase2 } from './validate-phase2.mjs'
 
 const output = join(import.meta.dirname, '../dist/evidence')
 const reports = JSON.parse(readFileSync(join(output, 'index.json'), 'utf8'))
@@ -50,3 +51,39 @@ for (const report of reports) {
     assert.throws(() => summarize(id, subset), assert.AssertionError)
   })
 }
+
+const phase2Source = join(import.meta.dirname, '../../phase2/evidence')
+const phase2Output = join(output, 'phase2')
+const phase2Manifest = JSON.parse(readFileSync(join(phase2Source, 'manifest.json'), 'utf8'))
+const phase2Files = [...Object.keys(phase2Manifest.files), 'manifest.json'].sort()
+const phase2Assets = new Map(phase2Files.map(name => [name, readFileSync(join(phase2Source, name))]))
+
+test('phase2: production artifacts are byte-identical and limited to the public export', () => {
+  assert.deepEqual(readdirSync(phase2Output).sort(), phase2Files)
+  for (const [name, bytes] of phase2Assets) {
+    assert(bytes.equals(readFileSync(join(phase2Output, name))), name)
+  }
+})
+
+test('phase2: dashboard payload separates historical shift from Cloud repair and validates all attempts', () => {
+  const doc = validatePhase2(phase2Assets)
+  assert.equal(doc.historicalOvernight.shiftId, '65f07374-c115-480f-bc7d-ace7bbafe3f1')
+  assert.equal(doc.historicalOvernight.sixHourRequirementMet, true)
+  assert.equal(doc.historicalOvernight.sevenHourTargetMet, false)
+  assert.equal(doc.phase2CloudDemo.attempts.length, 3)
+  assert.equal(doc.phase2CloudDemo.summary.rejectedAttempts, 2)
+  assert.equal(doc.phase2CloudDemo.summary.verifiedAttempts, 1)
+  assert.equal(doc.phase2CloudDemo.cloudSnapshots.postMerge.findingStatus, 'CLOSED')
+})
+
+test('phase2: missing artifact or tampered attempts are rejected', () => {
+  const missing = new Map(phase2Assets)
+  missing.delete('candidate.patch')
+  assert.throws(() => validatePhase2(missing))
+
+  const tampered = new Map(phase2Assets)
+  const doc = JSON.parse(phase2Assets.get('attempts.json').toString('utf8'))
+  doc.attempts.pop()
+  tampered.set('attempts.json', Buffer.from(JSON.stringify(doc)))
+  assert.throws(() => validatePhase2(tampered), assert.AssertionError)
+})
