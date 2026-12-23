@@ -1,0 +1,7 @@
+--- a/src/total.js
++++ b/src/total.js
+@@ -1,4 +1,3 @@
+ export function total(price, tax) {
+-  price = price;
+   return price + tax;
+ }

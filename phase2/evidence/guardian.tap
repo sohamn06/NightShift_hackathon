@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: preserve 0,0
+ok 1 - preserve 0,0
+  ---
+  duration_ms: 0.7331
+  type: 'test'
+  ...
+# Subtest: preserve 2,3
+ok 2 - preserve 2,3
+  ---
+  duration_ms: 0.1193
+  type: 'test'
+  ...
+# Subtest: preserve -4,5
+ok 3 - preserve -4,5
+  ---
+  duration_ms: 0.8048
+  type: 'test'
+  ...
+# Subtest: preserve 1.5,-2
+ok 4 - preserve 1.5,-2
+  ---
+  duration_ms: 0.0922
+  type: 'test'
+  ...
+# Subtest: preserve 100000,1
+ok 5 - preserve 100000,1
+  ---
+  duration_ms: 0.0931
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1407.5449

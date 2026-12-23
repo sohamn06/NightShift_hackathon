@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "project": "sohamn06_NightGuard-sonar-demo",
+  "findingId": "AaKe-kqpxf2QhHODfQJx",
+  "baseline": "852958e82c71e47df0babde2481528b536471ce8",
+  "successfulShiftId": "6b3c2f79-2889-4504-b443-619fa2b9054d",
+  "files": {
+    "candidate.patch": {
+      "exportSha256": "67ae851295fc8de1e8f546589ff0c8c58240701dcb45e0cf00875adb5cfb2d62",
+      "originalSha256": "67ae851295fc8de1e8f546589ff0c8c58240701dcb45e0cf00875adb5cfb2d62"
+    },
+    "guardian.tap": {
+      "exportSha256": "c1e922ac8e165377e2afd4d1811a5b9ed7cba9e1d03ded1fffc3c856f9f90e69",
+      "originalSha256": "c1e922ac8e165377e2afd4d1811a5b9ed7cba9e1d03ded1fffc3c856f9f90e69"
+    },
+    "before.tap": {
+      "exportSha256": "6780980606655df7ae867fca332cda0d3dded0fbcfe58580f4d185902802c206",
+      "originalSha256": "6780980606655df7ae867fca332cda0d3dded0fbcfe58580f4d185902802c206"
+    },
+    "before.lcov": {
+      "exportSha256": "ede76425a32841b89bbfeed7514894b8a9b319af6809f7f80b9ded95784c6050",
+      "originalSha256": "ede76425a32841b89bbfeed7514894b8a9b319af6809f7f80b9ded95784c6050"
+    },
+    "after.tap": {
+      "exportSha256": "dc05e463aab4f93818f6334c4052fd46b1397cff09e2ac9edcf3999548304144",
+      "originalSha256": "dc05e463aab4f93818f6334c4052fd46b1397cff09e2ac9edcf3999548304144"
+    },
+    "after.lcov": {
+      "exportSha256": "ce6c14248abea5ce3923e6a039bca552fbee1fb8b2e39df2bf879c26239f9003",
+      "originalSha256": "ce6c14248abea5ce3923e6a039bca552fbee1fb8b2e39df2bf879c26239f9003"
+    },
+    "attempts.json": {
+      "exportSha256": "3984f552894f9ad7aaa2b7679d61126beaf00c758612df1e69126932f5854d93"
+    },
+    "dashboard.json": {
+      "exportSha256": "764c431ae236e886521c072bfcbf462bd4a1284002e868a08e484cfbec117272"
+    }
+  }
+}

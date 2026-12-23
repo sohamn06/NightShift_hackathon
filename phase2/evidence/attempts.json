@@ -1,0 +1,363 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "phase2_sonar_cloud_demo",
+  "project": "sohamn06_NightGuard-sonar-demo",
+  "finding": {
+    "id": "AaKe-kqpxf2QhHODfQJx",
+    "rule": "javascript:S1656",
+    "severity": "MAJOR",
+    "path": "src/total.js",
+    "line": 2
+  },
+  "baseline": "852958e82c71e47df0babde2481528b536471ce8",
+  "note": "Sanitized export of all three genuine local Qwen/Omega/Tirion attempts on the same live finding, plus the clean NightGuard engine scan. Raw Tirion session logs and private databases are excluded.",
+  "attempts": [
+    {
+      "id": "903822e3-8170-4ff2-aa96-b28ef285bb4c",
+      "label": "initial-rejected",
+      "state": "blocked",
+      "operation": "rejected",
+      "startedAt": "2026-12-22T18:30:15.349Z",
+      "endedAt": "2026-12-22T18:31:39.319Z",
+      "wallMs": 83970,
+      "analysis": {
+        "project": "sohamn06_NightGuard-sonar-demo",
+        "id": "bac12e12-e171-4e74-ba12-208c54bc00a2",
+        "revision": "852958e82c71e47df0babde2481528b536471ce8",
+        "gate": "ERROR"
+      },
+      "sourceSha256": "83e8c122f52c0ab130522e906edade7ec93d8cff58d9f5f3ea6796e89eb287af",
+      "finding": {
+        "id": "AaKe-kqpxf2QhHODfQJx",
+        "rule": "javascript:S1656",
+        "severity": "MAJOR",
+        "path": "src/total.js",
+        "line": 2
+      },
+      "scout": {
+        "run": "run_52490e8a-c6c7-44a8-8238-6ef180fd910f",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "scan_sonar_findings",
+        "calls": 1
+      },
+      "tirion": {
+        "effective": "qwen3.5:4b",
+        "provider": "ollama",
+        "steps": 1,
+        "status": "completed"
+      },
+      "proposal": {
+        "deleteLine": "export function total(price, tax) {\n  price = price;"
+      },
+      "proposalSource": "tirion.assistant_completed",
+      "rejectionReason": "Included function declaration header instead of only the flagged statement.",
+      "guardian": null,
+      "verification": null,
+      "workflow": "workflow_run_eff6465d-60a9-4dba-a1cd-3e8984d3de57",
+      "checkpoints": [
+        {
+          "time": "2026-12-22T18:30:15.370Z",
+          "id": "workflow_checkpoint_1b8be4b4-4431-4143-8588-22030f2ddbde",
+          "phase": "after_superstep",
+          "next": [
+            "scout"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:30:38.179Z",
+          "id": "workflow_checkpoint_1414f83d-4f23-4ae8-84c3-0dbcd5244cd8",
+          "phase": "after_superstep",
+          "next": [
+            "repair"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:31:39.304Z",
+          "id": "workflow_checkpoint_f292af5f-d974-46a4-9ba9-63cbab3ac8a3",
+          "phase": "after_superstep",
+          "next": [
+            "guardian"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:31:39.308Z",
+          "id": "workflow_checkpoint_c1d42ee3-9c8b-4762-a819-1e8c56d89d01",
+          "phase": "after_superstep",
+          "next": [
+            "final"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:31:39.313Z",
+          "id": "workflow_checkpoint_eecc7c7d-a992-4fc9-91e2-69aa10db9d05",
+          "phase": "after_superstep",
+          "next": []
+        },
+        {
+          "time": "2026-12-22T18:31:39.316Z",
+          "id": "workflow_checkpoint_b51b6ee7-8eed-492e-89bc-27e0e09866d3",
+          "phase": "finished",
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "d02e19e4-cf92-4fa3-b4fe-a458855df5bd",
+      "label": "authorized-retry-rejected",
+      "state": "blocked",
+      "operation": "rejected",
+      "startedAt": "2026-12-22T18:39:43.108Z",
+      "endedAt": "2026-12-22T18:41:08.037Z",
+      "wallMs": 84929,
+      "analysis": {
+        "project": "sohamn06_NightGuard-sonar-demo",
+        "id": "bac12e12-e171-4e74-ba12-208c54bc00a2",
+        "revision": "852958e82c71e47df0babde2481528b536471ce8",
+        "gate": "ERROR"
+      },
+      "sourceSha256": "83e8c122f52c0ab130522e906edade7ec93d8cff58d9f5f3ea6796e89eb287af",
+      "finding": {
+        "id": "AaKe-kqpxf2QhHODfQJx",
+        "rule": "javascript:S1656",
+        "severity": "MAJOR",
+        "path": "src/total.js",
+        "line": 2
+      },
+      "scout": {
+        "run": "run_64a05823-7523-496b-9289-71512881abc0",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "scan_sonar_findings",
+        "calls": 1
+      },
+      "tirion": {
+        "effective": "qwen3.5:4b",
+        "provider": "ollama",
+        "steps": 1,
+        "status": "completed"
+      },
+      "proposal": {
+        "deleteLine": "price = price;}"
+      },
+      "proposalSource": "tirion.assistant_completed",
+      "rejectionReason": "Included closing brace instead of only the flagged statement.",
+      "guardian": null,
+      "verification": null,
+      "workflow": "workflow_run_220869f0-1662-4444-a9ee-4ba6b6c91ea6",
+      "checkpoints": [
+        {
+          "time": "2026-12-22T18:39:43.184Z",
+          "id": "workflow_checkpoint_9ca71875-d333-4c3e-afcb-82a1f322be5e",
+          "phase": "after_superstep",
+          "next": [
+            "scout"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:40:01.683Z",
+          "id": "workflow_checkpoint_f03cd4de-8a9a-4773-85c7-ae05e5362dfc",
+          "phase": "after_superstep",
+          "next": [
+            "repair"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:41:07.991Z",
+          "id": "workflow_checkpoint_965c0729-09b7-48e6-941d-c14108b0fbf0",
+          "phase": "after_superstep",
+          "next": [
+            "guardian"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:41:08.003Z",
+          "id": "workflow_checkpoint_b85c0cbc-1f6f-4a0b-8209-80068280e2c6",
+          "phase": "after_superstep",
+          "next": [
+            "final"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:41:08.015Z",
+          "id": "workflow_checkpoint_7a44dbaa-a624-4314-bb08-f2e75389d04e",
+          "phase": "after_superstep",
+          "next": []
+        },
+        {
+          "time": "2026-12-22T18:41:08.026Z",
+          "id": "workflow_checkpoint_4d7208f7-6aa6-41ee-971e-368c195b97b8",
+          "phase": "finished",
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "6b3c2f79-2889-4504-b443-619fa2b9054d",
+      "label": "constrained-verified",
+      "state": "completed",
+      "operation": "verified",
+      "startedAt": "2026-12-22T18:57:31.819Z",
+      "endedAt": "2026-12-22T18:59:16.419Z",
+      "wallMs": 104600,
+      "analysis": {
+        "project": "sohamn06_NightGuard-sonar-demo",
+        "id": "bac12e12-e171-4e74-ba12-208c54bc00a2",
+        "revision": "852958e82c71e47df0babde2481528b536471ce8",
+        "gate": "ERROR"
+      },
+      "sourceSha256": "83e8c122f52c0ab130522e906edade7ec93d8cff58d9f5f3ea6796e89eb287af",
+      "finding": {
+        "id": "AaKe-kqpxf2QhHODfQJx",
+        "rule": "javascript:S1656",
+        "severity": "MAJOR",
+        "path": "src/total.js",
+        "line": 2
+      },
+      "scout": {
+        "run": "run_32e189d0-56c7-446c-9973-c83b5fde74bd",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "scan_sonar_findings",
+        "calls": 1
+      },
+      "tirion": {
+        "effective": "qwen3.5:4b",
+        "provider": "ollama",
+        "steps": 1,
+        "status": "completed"
+      },
+      "proposal": {
+        "action": "delete"
+      },
+      "proposalSource": "repair.proposed",
+      "rejectionReason": null,
+      "guardian": {
+        "run": "run_d9aabf29-ef59-47d3-ac38-5b7df067080c",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "verify_sonar_candidate",
+        "calls": 1
+      },
+      "verification": {
+        "passed": 5,
+        "total": 5,
+        "rejected": false,
+        "patchArtifact": "candidate.patch",
+        "tapArtifact": "guardian.tap"
+      },
+      "workflow": "workflow_run_1c6bb391-40c0-4b4f-b807-036cfff08dfe",
+      "checkpoints": [
+        {
+          "time": "2026-12-22T18:57:31.901Z",
+          "id": "workflow_checkpoint_7c80f6d7-7107-461e-b889-e6d53bfb3305",
+          "phase": "after_superstep",
+          "next": [
+            "scout"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:57:56.383Z",
+          "id": "workflow_checkpoint_76a3f048-37b4-4d5b-96a1-322e76b63ea1",
+          "phase": "after_superstep",
+          "next": [
+            "repair"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:59:02.567Z",
+          "id": "workflow_checkpoint_c7575fa7-3bae-4ce8-b3d6-2d3599821bfe",
+          "phase": "after_superstep",
+          "next": [
+            "guardian"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:59:16.384Z",
+          "id": "workflow_checkpoint_b345b312-c6b9-4891-93e0-a0951466be4b",
+          "phase": "after_superstep",
+          "next": [
+            "final"
+          ]
+        },
+        {
+          "time": "2026-12-22T18:59:16.396Z",
+          "id": "workflow_checkpoint_6174fcb6-bd67-47c3-ab3f-d748fe78458b",
+          "phase": "after_superstep",
+          "next": []
+        },
+        {
+          "time": "2026-12-22T18:59:16.407Z",
+          "id": "workflow_checkpoint_b2a74867-e953-447d-9eac-9158b406fa6d",
+          "phase": "finished",
+          "next": []
+        }
+      ]
+    }
+  ],
+  "cleanEngineScan": {
+    "id": "0dc879cd-1f3a-4c67-9a2f-713d5204d7cf",
+    "state": "completed",
+    "operation": "idle",
+    "startedAt": "2026-12-22T17:21:47.164Z",
+    "endedAt": "2026-12-22T17:21:59.597Z",
+    "wallMs": 12433,
+    "project": "sohamn06_NightShift_hackathon",
+    "analysis": {
+      "project": "sohamn06_NightShift_hackathon",
+      "id": "e5195a2a-dccd-4ec1-9424-02134b5df279",
+      "revision": "219810084af4fd0ccdd9e5849745aa53984f6989",
+      "gate": "OK"
+    },
+    "openIssues": 0,
+    "scout": {
+      "run": "run_b8e785b6-b2ad-443d-8611-a8d1c91a584c",
+      "provider": "ollama/qwen3.5:4b",
+      "tool": "scan_sonar_findings",
+      "calls": 1
+    },
+    "workflow": "workflow_run_834d2baa-fcf8-48f2-9416-986a522ea191",
+    "checkpoints": [
+      {
+        "time": "2026-12-22T17:21:47.185Z",
+        "id": "workflow_checkpoint_119eb816-e6b6-4ab2-8b8c-6da1649b3a4c",
+        "phase": "after_superstep",
+        "next": [
+          "scout"
+        ]
+      },
+      {
+        "time": "2026-12-22T17:21:59.580Z",
+        "id": "workflow_checkpoint_7865bb54-3f13-4e35-b7a1-359393931fd6",
+        "phase": "after_superstep",
+        "next": [
+          "repair"
+        ]
+      },
+      {
+        "time": "2026-12-22T17:21:59.584Z",
+        "id": "workflow_checkpoint_f7dec6a2-8afd-44da-a947-a0fdac15f7d5",
+        "phase": "after_superstep",
+        "next": [
+          "guardian"
+        ]
+      },
+      {
+        "time": "2026-12-22T17:21:59.588Z",
+        "id": "workflow_checkpoint_b761a59a-1f6b-4a64-8ff3-b807ab7e671f",
+        "phase": "after_superstep",
+        "next": [
+          "final"
+        ]
+      },
+      {
+        "time": "2026-12-22T17:21:59.591Z",
+        "id": "workflow_checkpoint_15f273fe-c636-49ec-9c01-ad19c55d80df",
+        "phase": "after_superstep",
+        "next": []
+      },
+      {
+        "time": "2026-12-22T17:21:59.594Z",
+        "id": "workflow_checkpoint_67afd144-3f1c-465d-b361-74d62b3b403e",
+        "phase": "finished",
+        "next": []
+      }
+    ]
+  }
+}

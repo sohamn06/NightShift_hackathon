@@ -1,0 +1,17 @@
+TN:
+SF:src\total.js
+FN:1,total
+FNDA:5,total
+FNF:1
+FNH:1
+BRDA:1,0,0,1
+BRDA:1,1,0,5
+BRF:2
+BRH:2
+DA:1,1
+DA:2,5
+DA:3,5
+DA:4,5
+LH:4
+LF:4
+end_of_record

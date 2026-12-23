@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { inspectSource, type RepairRule } from './sonar-target.ts';
 
 export type RepairRoute = { provider: string; model: string };
 
@@ -19,7 +20,7 @@ export function repairRoute(env: NodeJS.ProcessEnv = process.env): RepairRoute {
 export function repairEnvironment(route: RepairRoute, env: NodeJS.ProcessEnv = process.env) {
   // Only the child receives these settings. Never lift a caller-imposed offline restriction.
   return {
-    ...env,
+    ...Object.fromEntries(Object.entries(env).filter(([key]) => key.toUpperCase() !== 'SONAR_TOKEN')),
     TIRION_BUILD_PROVIDER_PROFILE: route.provider,
     TIRION_BUILD_BASE_MODEL: route.model,
     ...(route.provider === 'ollama' ? { TIRION_OFFLINE: '1', OLLAMA_NUM_CTX: '16384' } : {}),
@@ -102,6 +103,56 @@ export async function requestPatch(
   const local = route.provider === 'ollama';
   // Headless Tirion rejects --output-schema on native Ollama even with all tools denied.
   const instruction = local ? operatorPrompt(lines, details) : prompt;
+  const response = await invoke(cwd, instruction, schema, route, './repair-instructions.txt');
+  if (local) response.output = expandOperators(response.output, lines);
+  return response;
+}
+
+export function sonarPrompt(source: string, rule: RepairRule) {
+  inspectSource(source, rule);
+  const task = 'unused const declaration';
+  const numbered = source
+    .trimEnd()
+    .split(/\r?\n/)
+    .map((line, index) => `${index + 1} | ${line}`)
+    .join('\n');
+  if (rule === 'javascript:S1656') {
+    return `Review SonarQube javascript:S1656 (parameter self-assignment) on line 2:
+${numbered}
+Decide whether to delete line 2. Use "reject" if the assignment changes a value or has side effects. Use "delete" if it simply assigns a parameter to itself and removing it preserves the function's behavior.
+Replace ? with your decision. Return only JSON, not source code:
+{"action":"?"}`;
+  }
+  return `Fix SonarQube ${rule} (${task}) on line 2. Review this numbered source:
+${numbered}
+Decide whether deleting line 2 alone is safe. If unsafe, return {"deleteLine":"reject"}.
+If safe, copy exactly ONE statement from line 2 only, from its first non-space character through its semicolon. Omit the number, separator and indentation. No function header, braces, return statement or newline in the value.
+Replace ? with your single-line proposal. Return only JSON:
+{"deleteLine":"?"}`;
+}
+
+export async function requestSonarPatch(cwd: string, source: string, rule: RepairRule) {
+  const constrained = rule === 'javascript:S1656';
+  const field = constrained ? 'action' : 'deleteLine';
+  const schema = {
+    type: 'object',
+    properties: { [field]: { type: 'string' } },
+    required: [field],
+    additionalProperties: false,
+  };
+  const instruction = sonarPrompt(source, rule);
+  const instructions = constrained ? './sonar-s1656-instructions.txt' : './sonar-instructions.txt';
+  return invoke(cwd, instruction, schema, repairRoute({}), instructions);
+}
+
+async function invoke(
+  cwd: string,
+  instruction: string,
+  schema: PatchSchema,
+  route: RepairRoute,
+  instructionsFile: string,
+) {
+  const local = route.provider === 'ollama';
   const args = [
     '--cd',
     cwd,
@@ -118,7 +169,7 @@ export async function requestPatch(
           '--reasoning-effort',
           'off',
           '--instructions-file',
-          fileURLToPath(new URL('./repair-instructions.txt', import.meta.url)),
+          fileURLToPath(new URL(instructionsFile, import.meta.url)),
         ]
       : ['--output-schema', JSON.stringify(schema)]),
     '--prompt-permission-mode',
@@ -152,7 +203,6 @@ export async function requestPatch(
   });
   const response = decodePatch(stdout, route);
   validateOutput(response.output, schema);
-  if (local) response.output = expandOperators(response.output, lines);
   return response;
 }
 

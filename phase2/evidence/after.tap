@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: zero balance
+ok 1 - zero balance
+  ---
+  duration_ms: 6.6662
+  type: 'test'
+  ...
+# Subtest: price plus tax
+ok 2 - price plus tax
+  ---
+  duration_ms: 0.4347
+  type: 'test'
+  ...
+# Subtest: negative price adjustment
+ok 3 - negative price adjustment
+  ---
+  duration_ms: 0.2974
+  type: 'test'
+  ...
+# Subtest: fractional amount with credit
+ok 4 - fractional amount with credit
+  ---
+  duration_ms: 0.3479
+  type: 'test'
+  ...
+# Subtest: large subtotal
+ok 5 - large subtotal
+  ---
+  duration_ms: 0.2586
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1883.5992
+# start of coverage report
+# ----------------------------------------------------------
+# file      | line % | branch % | funcs % | uncovered lines
+# ----------------------------------------------------------
+# src       |        |          |         | 
+#  total.js | 100.00 |   100.00 |  100.00 | 
+# ----------------------------------------------------------
+# all files | 100.00 |   100.00 |  100.00 | 
+# ----------------------------------------------------------
+# end of coverage report

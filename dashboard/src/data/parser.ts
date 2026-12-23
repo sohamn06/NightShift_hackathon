@@ -1,4 +1,4 @@
-import type { Milestone, Repair, Report, RunEvent } from './types'
+import type { Milestone, Phase2Dashboard, Repair, Report, RunEvent } from './types'
 
 export const repository = 'https://github.com/sohamn06/NightShift_hackathon'
 export const number = (value: number) => value.toLocaleString('en-US')
@@ -16,10 +16,42 @@ export function url(report: Report, name: string) {
   return `/evidence/${encodeURIComponent(report.summary.id)}/${encodeURIComponent(name)}`
 }
 
+export function phase2Url(name: string) {
+  return `/evidence/phase2/${encodeURIComponent(name)}`
+}
+
+export function safeExternalUrl(value: string) {
+  return /^https:\/\/[^\s]+$/.test(value) ? value : undefined
+}
+
+export function sonarAnalysisUrl(project: string, analysisId?: string) {
+  const base = `https://sonarcloud.io/project/activity?id=${encodeURIComponent(project)}`
+  return analysisId ? `https://sonarcloud.io/dashboard?id=${encodeURIComponent(project)}` : base
+}
+
+export function sonarIssueUrl(project: string, issueId: string) {
+  return `https://sonarcloud.io/project/issues?id=${encodeURIComponent(project)}&issues=${encodeURIComponent(issueId)}&open=${encodeURIComponent(issueId)}`
+}
+
 export function parseIndex(text: string): Report[] {
   const data = JSON.parse(text)
   if (!Array.isArray(data) || !data.every(r => r.summary?.id && Array.isArray(r.files) && Array.isArray(r.repairs))) {
     throw new Error('Invalid evidence index')
+  }
+  return data
+}
+
+export function parsePhase2(text: string): Phase2Dashboard {
+  const data = JSON.parse(text) as Phase2Dashboard
+  if (
+    data?.schemaVersion !== '1.0' ||
+    data.historicalOvernight?.kind !== 'historical_overnight' ||
+    data.phase2CloudDemo?.kind !== 'phase2_sonar_cloud_demo' ||
+    !Array.isArray(data.phase2CloudDemo.attempts) ||
+    data.phase2CloudDemo.attempts.length === 0 ||
+    !data.phase2CloudDemo.finding?.id
+  ) {
+    throw new Error('Invalid Phase 2 SonarQube evidence')
   }
   return data
 }

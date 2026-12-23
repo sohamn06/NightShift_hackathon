@@ -1,5 +1,7 @@
 # NightGuard
 
+Phase 2 adds a [one-shot SonarQube Cloud workflow](#sonarqube-cloud-scout) alongside the original overnight worker.
+
 Milestone 1.5: an overnight reliability worker for the WeMakeDevs Night Shift Hackathon 2026. Each scan is an Omega workflow. Scout uses local Qwen to run regression tests. Repair runs headless Tirion on the same local `qwen3.5:4b` model by default. The local model gets the affected comparisons and the failing tests’ expected results. It chooses whether each boundary should be inclusive or exclusive. NightGuard translates those choices into comparison operators on the original lines and checks the resulting patch. Guardian is a second Omega agent using local Qwen: it receives Scout's saved run ID, revision, failures and artifact reference, and can call only `verify_regressions` on the prepared candidate. A model answer alone cannot satisfy the scope or test gates. No command publishes or merges a change.
 
 ## Local quick start for judges
@@ -39,9 +41,61 @@ try { npm.cmd run repair } finally {
 
 For POSIX shells use `NIGHTGUARD_REPAIR_PROVIDER=openai_codex NIGHTGUARD_REPAIR_MODEL=gpt-6.3-astra npm run repair`. No settings file is edited. Remove both overrides to restore the local default. A mismatched provider or model, incomplete response, invalid JSON or unexpected field is rejected. If a live run fails, check `ollama list`, available memory and the CLI version; never bypass verification or permission checks.
 
+## SonarQube Cloud Scout
+
+Use the local quick-start prerequisites above. This is a bounded job, **not** `npm start`. Run from NightGuard, passing the path of a trusted local Git checkout of the configured project's analyzed default branch (defaults to the current directory).
+
+```sh
+npm run sonar -- --project sohamn06_NightShift_hackathon --target .
+npm run sonar -- --report
+```
+
+`SONAR_PROJECT_KEY` supplies the project if `--project` is omitted. The fixed `sonarcloud.io` endpoint uses anonymous HTTPS GETs unless `SONAR_TOKEN` is present. For private projects inject a token with Browse access through the launching environment, never a CLI argument, repository file or model prompt. No redirect following, remote writes, free-form issue messages, provider transcripts or raw HTTP errors. The token is removed from the Tirion environment. No GitHub credentials are needed. Use only an operator-trusted checkout, Git configuration, PATH and private `.nightguard` directory.
+
+- Omega Scout must call `scan_sonar_findings`. Its tool reads the latest analysis, that analysis's gate, and open/confirmed issues; it rechecks the analysis ID before returning. It ranks by severity then ID, inspects at most eight matching targets, logs each decision, and selects at most one eligible finding per invocation. Further eligible issues can be processed on subsequent invocations. A prior request for the same project, analysis and issue is never automatically repeated, even after rejection or uncertainty.
+- Two rule-specific deletions are supported on line 2 of a tracked `src/<name>.js` or `.mjs` module. `javascript:S1656` must be a direct self-assignment of one of the two parameters, as in `sonar-demo/src/total.js`. Writes to globals, properties or other parameters are rejected. `javascript:S1481` still requires an unused integer `const`. In both cases the rest of the module must be one exported two-argument function, a single arithmetic return (`+`, `-`, `*`) of both parameters and a closing brace. Require a full matching Git HEAD SHA, committed content and isolated regular files. Other rules and source shapes are not auto-fixed. No external test scripts or dependencies from the target run.
+- Headless Tirion always uses local offline Ollama `qwen3.5:4b`, regardless of hosted repair overrides. For S1656 it chooses `delete` or `reject` for the flagged statement. Only the validated, revision-pinned source supplies the line; the model cannot choose a different path, line or replacement. For S1481 it proposes the exact declaration to delete or rejects it. An independent Omega Guardian tool checks the refreshed finding and pinned source, permits only that deletion and tests five before/after inputs in a fresh isolated workspace. Inspect the saved patch and TAP; the original checkout stays untouched. This is local verification, **not** a new Cloud verdict. A non-OK baseline gate still returns nonzero, as do blocked repairs and failed scans.
+- `.nightguard/sonar/shifts.db` holds checkpoints and events separately from the overnight ledger. See `.nightguard/sonar/<id>/morning.md`, `morning.json` and `events.jsonl`. `npm run sonar -- --resume --target .` resumes an interrupted job with its original target and 15-minute scheduling deadline. A request interrupted before its receipt is quarantined. Read requests have 10-second timeouts and up to two retries for transient failures, at most 10 pages of 100 issues and 1 MiB per response. A failed or incomplete read is not a clean scan. Recoverable workflow steps have at most two retries. An in-flight step can outlive the scheduling deadline.
+
+### Controlled Cloud demonstration
+
+If the real project is clean, **do not seed it**. Create a separate CI-based SonarQube Cloud project on the EU instance with JavaScript `S1656` enabled (included in the demo's Sonar way core profile), and install [SonarScanner CLI](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/scanners/sonarscanner-cli). Set `DEMO_PROJECT_KEY` to the separate project's key and `SONAR_ORGANIZATION` to its organization. Use a fresh directory and a scanner token supplied privately as `SONAR_TOKEN`. The following PowerShell preparation is manual: the scanner uploads only the separate target, not NightGuard.
+
+```powershell
+if (!$env:DEMO_PROJECT_KEY -or $env:DEMO_PROJECT_KEY -eq 'sohamn06_NightShift_hackathon' -or !$env:SONAR_ORGANIZATION) { throw 'Configure the separate demo project' }
+$target = Join-Path $env:TEMP ('nightguard-sonar-' + [guid]::NewGuid())
+Copy-Item -Recurse ./sonar-demo $target
+Push-Location $target
+try {
+  git init -b main
+  git add -- src/total.js sonar-project.properties .gitignore
+  git commit -m 'Seed isolated unused-local demonstration'
+  if ($LASTEXITCODE) { throw 'Commit the demo baseline before scanning' }
+  sonar-scanner "-Dsonar.projectKey=$env:DEMO_PROJECT_KEY" "-Dsonar.organization=$env:SONAR_ORGANIZATION"
+} finally { Pop-Location }
+```
+
+Confirm Cloud processed the commit and emitted a real open `javascript:S1656` on `src/total.js:2`. The following command starts the repair workflow; do not run it during baseline verification. A failing gate is possible and must be reported, not bypassed. Remove the scanner token for anonymous reads or replace it privately with Browse-only credentials. Then run:
+
+```powershell
+npm.cmd run sonar -- --project $env:DEMO_PROJECT_KEY --target $target
+npm.cmd run sonar -- --report
+```
+
+A real demonstration requires a Cloud issue ID, analysis ID, local agent receipts, exact deletion and verification results. Offline tests use synthetic issue metadata and do not prove a Cloud repair. Only a separate authorized rescan of a reviewed fix can establish issue closure.
+
+### Verified Phase 2 evidence & dashboard contract
+
+See [phase2/README.md](phase2/README.md) for the sanitized Phase 2 export, all three genuine local `ollama/qwen3.5:4b` attempts on `sohamn06_NightGuard-sonar-demo` (`AaKe-kqpxf2QhHODfQJx`, `javascript:S1656`, `src/total.js:2`: two rejected free-line proposals followed by the verified constrained `{"action":"delete"}` run `6b3c2f79-2889-4504-b443-619fa2b9054d`), the live pre-repair (`bac12e12-e171-4e74-ba12-208c54bc00a2`, gate `ERROR`) and post-merge (`46702d37-4032-47bb-ace6-e2deffe2a074`, gate `OK`, `CLOSED`/`FIXED`, PR #1) Cloud snapshots, the clean NightGuard engine scan (`0dc879cd-1f3a-4c67-9a2f-713d5204d7cf`), and the `phase2/evidence/dashboard.json` schema separating `historicalOvernight` from `phase2CloudDemo`. Verify offline with:
+
+```sh
+node phase2/verify.mjs
+node runs/verify.mjs
+```
+
 ## Shift commands
 
-The only target is the trusted `demo/` parcel dispatch project. Each new shift seeds a fresh isolated Git repository under `.nightguard/<shift-id>/repo`. Its nine tests exercise pickup cutoff, van capacity and retry limits. The three seeded failures are intentional.
+The only overnight target is the trusted `demo/` parcel dispatch project. Each new shift seeds a fresh isolated Git repository under `.nightguard/<shift-id>/repo`. Its nine tests exercise pickup cutoff, van capacity and retry limits. The three seeded failures are intentional.
 
 ```sh
 npm run preflight -- --duration 7h
