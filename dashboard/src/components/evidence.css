@@ -6,13 +6,22 @@
 dt, .files span { color: var(--body); }
 #verification dd { font-weight: 550; text-align: right; }
 #verification p { color: var(--body); font-size: 13px; }
+#recovery { grid-column: 1 / -1; min-width: 0; scroll-margin-top: 112px; }
+#recovery .heading { margin-bottom: 6px; }
+.recovery-status { background: var(--badge-success-bg); color: var(--green); padding: 4px 10px; border-radius: 6px; font-size: 13px; }
+.recovery-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: center; margin-bottom: 16px; }
+.recovery-id { display: block; overflow-wrap: anywhere; background: var(--paper); padding: 8px; border-radius: 6px; margin-bottom: 10px; }
+.recovery-grid .timeline { padding-inline: 0; }
+.recovery-grid time { min-width: 108px; }
+.recovery-links { display: flex; gap: 12px 24px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; font-size: 13px; }
 .files > div { display: grid; grid-template-columns: 30% 1fr auto; align-items: center; padding: 14px 20px; gap: 16px; }
 .files > div > div { display: flex; align-items: center; gap: 12px; }
 .files > div > div:last-child { gap: 24px; font-size: 13px; }
 .files > div > div:first-child svg { color: var(--muted); }
 .files select { font: 13px var(--mono); }
 @media (max-width: 820px) {
-  #verification { grid-template-columns: 1fr; }
+  #verification, .recovery-grid { grid-template-columns: minmax(0, 1fr); }
+  .recovery-grid { gap: 0; }
   .files > div { grid-template-columns: 1fr auto; gap: 4px; }
   .files span { grid-column: 1; font-size: 13px; }
   .files > div > div:last-child { grid-area: 1 / 2 / 3; }

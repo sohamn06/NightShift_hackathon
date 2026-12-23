@@ -23,7 +23,7 @@ function initialTheme(): Theme {
   } catch {
     // ignore storage errors
   }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'light'
 }
 
 const sectionsByView: Record<View, string[]> = {
@@ -74,20 +74,6 @@ function Dashboard({ reports }: { reports: Report[] }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = (event: MediaQueryListEvent) => {
-      try {
-        if (localStorage.getItem(THEME_KEY)) return
-      } catch {
-        // ignore storage errors
-      }
-      setTheme(event.matches ? 'dark' : 'light')
-    }
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
-  }, [])
 
   const toggleTheme = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'

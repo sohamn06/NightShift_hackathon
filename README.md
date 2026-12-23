@@ -1,6 +1,6 @@
 # NightGuard
 
-Phase 2 adds a [one-shot SonarQube Cloud workflow](#sonarqube-cloud-scout) alongside the original overnight worker.
+Phase 2 adds a [one-shot SonarQube Cloud workflow](#sonarqube-cloud-scout) alongside the original overnight worker. The separate [final-engine recovery demonstration](#final-engine-recovery-demonstration) shows a forced worker stop and restart with no duplicate repair request.
 
 Milestone 1.5: an overnight reliability worker for the WeMakeDevs Night Shift Hackathon 2026. Each scan is an Omega workflow. Scout uses local Qwen to run regression tests. Repair runs headless Tirion on the same local `qwen3.5:4b` model by default. The local model gets the affected comparisons and the failing tests’ expected results. It chooses whether each boundary should be inclusive or exclusive. NightGuard translates those choices into comparison operators on the original lines and checks the resulting patch. Guardian is a second Omega agent using local Qwen: it receives Scout's saved run ID, revision, failures and artifact reference, and can call only `verify_regressions` on the prepared candidate. A model answer alone cannot satisfy the scope or test gates. No command publishes or merges a change.
 
@@ -92,6 +92,26 @@ See [phase2/README.md](phase2/README.md) for the sanitized Phase 2 export, all t
 node phase2/verify.mjs
 node runs/verify.mjs
 ```
+
+## Final-engine recovery demonstration
+
+**PASS · 2026-12-23 UTC · engine `f282c66` · shift `3c557d88-d47b-4571-83a3-debfd1e2df1b`**
+
+Omega Scout found three failing dispatch boundaries (**6/9**). After headless Tirion completed its local `ollama/qwen3.5:4b` proposal, the observer confirmed the durable checkpoint and sent `SIGKILL` to worker 10652 at **09:01:12.124**. The supervisor resumed at **09:02:19.875**. At **09:02:24.478**, worker 8760 loaded the identical checkpoint with Guardian next. **One repair request, zero duplicates.** Omega Guardian passed **9/9** and a fresh Scout rescan confirmed **9/9**. The earlier, separate attempt was blocked with `repair.uncertain` before interruption; it was not replayed.
+
+This was a worker interruption between completed steps, not a host power outage or an exactly-once guarantee for an in-flight request. The pilot finished after two scans: **8m 05.107s wall time**, **6m 33.206s monitored**, `durationMet: false` against the full nine-minute budget. It is not part of the [historical overnight shift](runs/65f07374-c115-480f-bc7d-ace7bbafe3f1/README.md) or the [Phase 2 Cloud repair](phase2/README.md).
+
+[Recovery report](recovery/evidence/REPORT.md) · [Timeline, observations and receipts](recovery/evidence/recovery.json) · [Baseline](recovery/evidence/scan-1.tap) · [Guardian](recovery/evidence/guardian.tap) · [Rescan](recovery/evidence/scan-2.tap) · [Patch](recovery/evidence/candidate.patch) · [SHA-256 manifest](recovery/evidence/manifest.json)
+
+Verify all three public exports from the repository root with Node.js 24. These commands do not start a run or require npm packages, private runtime files, network access or credentials:
+
+```sh
+node recovery/verify.mjs
+node runs/verify.mjs
+node phase2/verify.mjs
+```
+
+The [standalone recovery verifier](recovery/verify.mjs) checks the reviewed public bytes and cross-checks events, receipts, observer digests, worker identities, request counts and TAP results. It cannot independently reconstruct private checkpoint bytes. See **Overnight Shift → Verification → Resilience → Final-engine recovery** in the [dashboard](dashboard/DEPLOYMENT.md) for inspection and downloads.
 
 ## Shift commands
 

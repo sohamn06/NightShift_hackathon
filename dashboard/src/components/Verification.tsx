@@ -1,6 +1,7 @@
 import { Database, ShieldCheck } from 'lucide-react'
 import { number, seconds } from '../data/parser'
 import type { Counts, Report } from '../data/types'
+import { Recovery } from './Recovery'
 
 function score(value?: Counts) {
   return value ? `${value.passed} / ${value.total} passed` : 'Unavailable'
@@ -31,7 +32,8 @@ export function Verification({ report }: { report: Report }) {
         <div><dt>Duplicate repair requests</dt><dd>{report.duplicateRequests} of {s.repairRequests}</dd></div>
         <div><dt>Unmonitored time</dt><dd>{seconds(s.unmonitoredMs)}</dd></div>
       </dl>
-      <p>{s.pilot ? 'Pilot' : s.rehearsal ? 'Rehearsal' : 'Formal shift'}{!s.restarts && !s.heartbeatGaps ? ' ran without restarts or heartbeat gaps.' : '.'} No separate interruption experiment is attached to this report.</p>
+      <p>{s.pilot ? 'Pilot' : s.rehearsal ? 'Rehearsal' : 'Formal shift'}{!s.restarts && !s.heartbeatGaps ? ' ran without restarts or heartbeat gaps.' : '.'} These counts exclude the <a href="#recovery">final-engine recovery demo</a>.</p>
     </article>
+    <Recovery />
   </section>
 }
