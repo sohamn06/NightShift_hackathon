@@ -1,0 +1,20 @@
+diff --git a/dispatch.mjs b/dispatch.mjs
+index 60771ce..79b46ab 100644
+--- a/dispatch.mjs
++++ b/dispatch.mjs
+@@ -1,12 +1,12 @@
+ // Parcel dispatch rules. Inputs are non-negative integer counts or timestamps.
+ export function pickupClosed(now, cutoff) {
+-  return now > cutoff;
++  return now >= cutoff;
+ }
+ 
+ export function fitsInVan(parcelGrams, availableGrams) {
+-  return parcelGrams < availableGrams;
++  return parcelGrams <= availableGrams;
+ }
+ 
+ export function canRetry(attempts, maxAttempts) {
+-  return attempts <= maxAttempts;
++  return attempts < maxAttempts;
+ }
