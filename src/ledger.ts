@@ -7,6 +7,7 @@ import type { AgentWorkflowCheckpoint } from '@future-agi/omega-core';
 import { data } from './fixture.ts';
 import { revision } from './demo.ts';
 import type { Handoff } from './guardian.ts';
+import type { SonarState } from './sonar-workflow.ts';
 
 export type Shift = {
   id: string;
@@ -33,6 +34,7 @@ export type Shift = {
   restarts?: number;
   rehearsal?: boolean;
   targetMs?: number;
+  sonar?: SonarState;
 };
 
 export function newShift(duration: number, interval: number, pilot = false): Shift {
@@ -179,7 +181,15 @@ export class Ledger {
       '',
       ...summaryLines,
       '',
-      'Verification is local only. No GitHub publication or SonarQube verdict.',
+      ...(s.sonar
+        ? [
+            '## SonarQube Cloud',
+            'Gate refers to the original analysis only. No candidate was published or rescanned by Cloud.',
+            '```json',
+            JSON.stringify(s.sonar, null, 2),
+            '```',
+          ]
+        : ['Verification is local only. No GitHub publication or SonarQube verdict.']),
       '',
       '## Monitoring',
       `Only same-worker heartbeat intervals up to ${gapLimitMs} ms count. Startup, restart gaps and late intervals are excluded.`,
@@ -204,7 +214,10 @@ export class Ledger {
       '',
     ].join('\n');
     writeFileSync(join(dir, 'events.jsonl'), events.map((e) => JSON.stringify(e)).join('\n') + '\n');
-    writeFileSync(join(dir, 'morning.json'), JSON.stringify({ summary, events, artifacts }, null, 2));
+    writeFileSync(
+      join(dir, 'morning.json'),
+      JSON.stringify({ summary, events, artifacts, sonar: s.sonar }, null, 2),
+    );
     writeFileSync(join(dir, 'morning.md'), text);
     return dir;
   }
@@ -213,6 +226,22 @@ export class Ledger {
 export function status(s: Shift) {
   const utc = (n: number) => new Date(n).toISOString();
   const wallMs = (s.ended ?? Date.now()) - s.started;
+  if (s.sonar) {
+    return {
+      id: s.id,
+      state: s.state,
+      project: s.sonar.project,
+      analysis: s.sonar.analysis?.id,
+      revision: s.sonar.analysis?.revision,
+      gate: s.sonar.analysis?.gate,
+      open: s.sonar.decisions?.length,
+      started: utc(s.started),
+      ended: s.ended ? utc(s.ended) : null,
+      wallMs,
+      operation: s.operation,
+      verifiedLocally: s.operation === 'verified' ? 1 : 0,
+    };
+  }
   return {
     id: s.id,
     state: s.state,

@@ -139,6 +139,15 @@ export async function cycle(s: Shift, store: Ledger, api = providers, interrupt?
       toolStep('guardian', verify, { arguments: {} }),
     ],
   });
+  await runGraph(s, store, graph, interrupt);
+}
+
+export async function runGraph(
+  s: Shift,
+  store: Ledger,
+  graph: ReturnType<typeof defineWorkflow>,
+  interrupt?: () => Promise<void>,
+) {
   const runner = new AgentWorkflowRunner({
     runtime: createOmega({ tools: graph.tools }).runtime,
     durability: 'sync',

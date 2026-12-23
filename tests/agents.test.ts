@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { type TestContext } from 'node:test';
-import { runGuardian } from '../src/guardian.ts';
-import { provider, runScout } from '../src/scout.ts';
+import { runGuardian, runSonarGuardian } from '../src/guardian.ts';
+import { provider, runScout, runSonarScout } from '../src/scout.ts';
 
 const handoff = {
   scoutRun: 'offline-scout',
@@ -47,4 +47,21 @@ test('a text-only model answer cannot substitute for either regression tool', as
   const unexpected = () => assert.fail('Model never requested a tool');
   await assert.rejects(runScout(unexpected), /did not invoke/);
   await assert.rejects(runGuardian(handoff, unexpected), /must call/);
+  await assert.rejects(runSonarScout(unexpected), /Missing Scout/);
+  await assert.rejects(runSonarGuardian('scout', unexpected), /Missing independent/);
+});
+
+test('SonarQube agents require independent executions of their single allowed tools', async (t) => {
+  const tools: string[][] = [];
+  offlineModel(t, async (request) => {
+    const names = request.tools.map((tool) => tool.name);
+    tools.push(names);
+    return { content: '', toolCalls: [{ id: 'test-call', name: names[0]!, arguments: {} }] };
+  });
+  const scout = await runSonarScout(async () => ({ open: 3, selected: 1 }));
+  const guardian = await runSonarGuardian(scout.run, () => ({ passed: 5, rejected: false }));
+  assert.deepEqual(tools, [['scan_sonar_findings'], ['verify_sonar_candidate']]);
+  assert.notEqual(scout.run, guardian.run);
+  assert.equal(scout.calls, 1);
+  assert.equal(guardian.calls, 1);
 });

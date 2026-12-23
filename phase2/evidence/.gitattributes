@@ -1,0 +1,5 @@
+# Keep captured evidence byte-identical on Windows and Unix.
+*.json -text
+*.tap -text
+*.patch -text
+*.lcov -text
