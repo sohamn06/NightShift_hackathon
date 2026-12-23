@@ -4,6 +4,7 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync 
 import { join } from 'node:path'
 import { summarize } from './summarize.mjs'
 import { validatePhase2 } from './validate-phase2.mjs'
+import { verifyRecovery } from '../../recovery/verify.mjs'
 
 const runs = join(import.meta.dirname, '../../runs')
 const phase2Dir = join(import.meta.dirname, '../../phase2/evidence')
@@ -61,6 +62,7 @@ const exports = readdirSync(runs, { withFileTypes: true })
   .sort((a, b) => b.report.summary.started.localeCompare(a.report.summary.started))
 assert(exports.length, 'No approved exports. Include ../runs in the build context.')
 const phase2 = preparePhase2()
+const recovery = verifyRecovery()
 
 // Remove stale generated evidence only after every export has validated.
 rmSync(output, { recursive: true, force: true })
@@ -79,3 +81,8 @@ const phase2Out = join(output, 'phase2')
 mkdirSync(phase2Out)
 for (const [name, bytes] of phase2.assets) writeFileSync(join(phase2Out, name), bytes)
 console.log(`phase2: ${phase2.assets.size} validated files, ${phase2.dashboard.phase2CloudDemo.attempts.length} attempts`)
+
+const recoveryOut = join(output, 'recovery')
+mkdirSync(recoveryOut)
+for (const [name, bytes] of recovery.assets) writeFileSync(join(recoveryOut, name), bytes)
+console.log(`recovery: ${recovery.assets.size} validated files, ${recovery.doc.id}`)

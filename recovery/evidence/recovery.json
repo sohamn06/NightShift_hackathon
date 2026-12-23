@@ -1,0 +1,619 @@
+{
+  "kind": "final_engine_recovery",
+  "engine": "f282c660c94f3ede4288811f0a0c916ca4a951f3",
+  "result": "PASS",
+  "id": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+  "revision": "cb4834b53e27673491f18a64950b3f35b965e726356a44707fec575d73af0961",
+  "started": "2026-12-23T08:59:57.490Z",
+  "ended": "2026-12-23T09:08:02.597Z",
+  "wallMs": 485107,
+  "monitoredMs": 393206,
+  "unmonitoredMs": 91901,
+  "targetMs": 540000,
+  "durationMet": false,
+  "heartbeatGaps": 2,
+  "checkpoint": "workflow_checkpoint_34aeba37-1470-4729-afce-bc4ed1e20c77",
+  "saved": "2026-12-23T09:01:12.102Z",
+  "killed": "2026-12-23T09:01:12.124Z",
+  "exited": "2026-12-23T09:01:12.145Z",
+  "resumed": "2026-12-23T09:02:19.875Z",
+  "omegaResume": "2026-12-23T09:02:24.478Z",
+  "originalPid": 10652,
+  "recoveryPid": 8760,
+  "requests": 1,
+  "duplicates": 0,
+  "requestsAfterRestart": 0,
+  "failedCycles": 0,
+  "receipts": [
+    {
+      "time": "2026-12-23T09:00:18.483Z",
+      "event": "scout.scanned",
+      "receipt": {
+        "run": "run_0d39b909-5fb3-4540-8d57-0b208996d410",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "run_regression",
+        "calls": 1,
+        "usage": {
+          "inputTokens": 295,
+          "outputTokens": 15,
+          "totalTokens": 310
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T09:01:12.097Z",
+      "event": "repair.proposed",
+      "receipt": {
+        "effective": "qwen3.5:4b",
+        "provider": "ollama",
+        "steps": 1,
+        "status": "completed"
+      }
+    },
+    {
+      "time": "2026-12-23T09:02:45.758Z",
+      "event": "guardian.executed",
+      "receipt": {
+        "run": "run_920b8e15-f77d-46c2-95c8-712d1d8b12ae",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "verify_regressions",
+        "calls": 1,
+        "usage": {
+          "inputTokens": 442,
+          "outputTokens": 17,
+          "totalTokens": 459
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T09:08:02.567Z",
+      "event": "scout.scanned",
+      "receipt": {
+        "run": "run_5123e0d0-1a39-4337-a627-a422246b2077",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "run_regression",
+        "calls": 1,
+        "usage": {
+          "inputTokens": 295,
+          "outputTokens": 15,
+          "totalTokens": 310
+        }
+      }
+    }
+  ],
+  "tests": [
+    {
+      "time": "2026-12-23T09:00:18.483Z",
+      "artifact": "scan-1.tap",
+      "passed": 6,
+      "failures": [
+        "pickupClosed offset 0",
+        "fitsInVan offset 0",
+        "canRetry offset 0"
+      ],
+      "exit": 1
+    },
+    {
+      "time": "2026-12-23T09:02:45.767Z",
+      "artifact": "guardian.tap",
+      "passed": 9,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "time": "2026-12-23T09:08:02.567Z",
+      "artifact": "scan-2.tap",
+      "passed": 9,
+      "failures": [],
+      "exit": 0
+    }
+  ],
+  "hashes": {
+    "events.jsonl": "a8ecd69213630b9928da0cb3c3808e32df4143a900126bb8ac32401590cc6432",
+    "morning.json": "441d73b41e7b76769dba0ace360ff2a1c83e1d1df5923f64bb94410a92a27c14",
+    "scan-1.tap": "9a9057c1942ede7a08728b9474c59b201eb1bf24c6ce314f762b31dc2ac1040c",
+    "guardian.tap": "fc005da9a9e517eb243932b7c354ef585304d7087a9c176c57e4a4faef2ae0ba",
+    "scan-2.tap": "ba0154641e4ab2a629d20fb0dfb2df2e0ba7eef5f17b9e1dc2156771d1cd9808",
+    "candidate.patch": "e24d91f38b6d1f98d8e36f5d040948a3bb7ccf2e3ea5442bb4a11dff8c54ff63"
+  },
+  "observations": [
+    {
+      "utc": "2026-12-23T08:59:55.548Z",
+      "observation": "launch",
+      "worker": 10652,
+      "args": [
+        "pilot",
+        "--duration",
+        "9m",
+        "--interval",
+        "5m"
+      ]
+    },
+    {
+      "utc": "2026-12-23T09:01:12.123Z",
+      "observation": "beforeKill",
+      "id": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "state": "running",
+      "operation": "proposed",
+      "deadline": 1798016937490,
+      "checkpoint": "workflow_checkpoint_34aeba37-1470-4729-afce-bc4ed1e20c77",
+      "next": [
+        "guardian"
+      ],
+      "requests": 1,
+      "proposals": 1,
+      "guardianHandoffs": 0,
+      "checkpointSha256": "ed1656f1ce40f5d8a38eddb822abeb73bd88f30238ae859b084a71dcf93b1a6b",
+      "proposalSha256": "15ca86c0a9cb986c34f91ef3119ce5381a7a07fd483f82b1286ff60fe394bf6d"
+    },
+    {
+      "utc": "2026-12-23T09:01:12.124Z",
+      "observation": "killSent",
+      "worker": 10652,
+      "signal": "SIGKILL"
+    },
+    {
+      "utc": "2026-12-23T09:01:12.145Z",
+      "observation": "exit",
+      "worker": 10652,
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "utc": "2026-12-23T09:01:12.150Z",
+      "observation": "afterExit",
+      "id": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "state": "running",
+      "operation": "proposed",
+      "deadline": 1798016937490,
+      "checkpoint": "workflow_checkpoint_34aeba37-1470-4729-afce-bc4ed1e20c77",
+      "next": [
+        "guardian"
+      ],
+      "requests": 1,
+      "proposals": 1,
+      "guardianHandoffs": 0,
+      "checkpointSha256": "ed1656f1ce40f5d8a38eddb822abeb73bd88f30238ae859b084a71dcf93b1a6b",
+      "proposalSha256": "15ca86c0a9cb986c34f91ef3119ce5381a7a07fd483f82b1286ff60fe394bf6d"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "2026-12-23T08:59:58.216Z",
+      "pid": 10652,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "shift.started",
+      "deadline": 1798016937490,
+      "interval": 300000,
+      "pilot": true
+    },
+    {
+      "time": "2026-12-23T08:59:58.241Z",
+      "pid": 10652,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_3c279f1b-02ab-42bb-a8f7-7a7a8d0454ff",
+      "workflow": "workflow_run_2741d1f3-27a8-431a-b5ab-28c5f1992e49",
+      "next": [
+        "scout"
+      ],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:00:18.483Z",
+      "pid": 10652,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "scout.scanned",
+      "receipt": {
+        "run": "run_0d39b909-5fb3-4540-8d57-0b208996d410",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "run_regression",
+        "calls": 1,
+        "usage": {
+          "inputTokens": 295,
+          "outputTokens": 15,
+          "totalTokens": 310
+        }
+      },
+      "artifact": "scan-1.tap",
+      "additions": [
+        "pickupClosed offset 0",
+        "fitsInVan offset 0",
+        "canRetry offset 0"
+      ],
+      "passed": 6,
+      "failures": [
+        "pickupClosed offset 0",
+        "fitsInVan offset 0",
+        "canRetry offset 0"
+      ],
+      "exit": 1
+    },
+    {
+      "time": "2026-12-23T09:00:18.488Z",
+      "pid": 10652,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_ebb41234-cc5e-4fec-a660-f4b9f743f091",
+      "workflow": "workflow_run_2741d1f3-27a8-431a-b5ab-28c5f1992e49",
+      "next": [
+        "repair"
+      ],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:00:18.493Z",
+      "pid": 10652,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "repair.requested",
+      "findings": [
+        "pickupClosed offset 0",
+        "fitsInVan offset 0",
+        "canRetry offset 0"
+      ],
+      "route": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b"
+      }
+    },
+    {
+      "time": "2026-12-23T09:01:12.097Z",
+      "pid": 10652,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "repair.proposed",
+      "receipt": {
+        "effective": "qwen3.5:4b",
+        "provider": "ollama",
+        "steps": 1,
+        "status": "completed"
+      },
+      "changes": {
+        "pickupClosed": "  return now >= cutoff;",
+        "fitsInVan": "  return parcelGrams <= availableGrams;",
+        "canRetry": "  return attempts < maxAttempts;"
+      }
+    },
+    {
+      "time": "2026-12-23T09:01:12.102Z",
+      "pid": 10652,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_34aeba37-1470-4729-afce-bc4ed1e20c77",
+      "workflow": "workflow_run_2741d1f3-27a8-431a-b5ab-28c5f1992e49",
+      "next": [
+        "guardian"
+      ],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:02:19.875Z",
+      "pid": 24412,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "shift.resumed"
+    },
+    {
+      "time": "2026-12-23T09:02:24.478Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.resuming",
+      "checkpoint": "workflow_checkpoint_34aeba37-1470-4729-afce-bc4ed1e20c77"
+    },
+    {
+      "time": "2026-12-23T09:02:24.496Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "guardian.canary.rejected",
+      "reason": "Extra executable statement",
+      "source": "pilot safety test"
+    },
+    {
+      "time": "2026-12-23T09:02:25.319Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "guardian.handoff",
+      "from": "Scout",
+      "to": "Guardian",
+      "scoutRun": "run_0d39b909-5fb3-4540-8d57-0b208996d410",
+      "revision": "cb4834b53e27673491f18a64950b3f35b965e726356a44707fec575d73af0961",
+      "failures": [
+        "pickupClosed offset 0",
+        "fitsInVan offset 0",
+        "canRetry offset 0"
+      ],
+      "artifact": "scan-1.tap"
+    },
+    {
+      "time": "2026-12-23T09:02:45.758Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "guardian.executed",
+      "scoutRun": "run_0d39b909-5fb3-4540-8d57-0b208996d410",
+      "receipt": {
+        "run": "run_920b8e15-f77d-46c2-95c8-712d1d8b12ae",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "verify_regressions",
+        "calls": 1,
+        "usage": {
+          "inputTokens": 442,
+          "outputTokens": 17,
+          "totalTokens": 459
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T09:02:45.763Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "guardian.diff",
+      "artifact": "candidate.patch"
+    },
+    {
+      "time": "2026-12-23T09:02:45.767Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "guardian.verified",
+      "artifact": "guardian.tap",
+      "passed": 9,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "time": "2026-12-23T09:02:45.772Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_02856d1d-6831-4f10-a957-dde2f41f5bfd",
+      "workflow": "workflow_run_5e0aac15-f50e-47a3-89d5-dea99345a616",
+      "next": [
+        "final"
+      ],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:02:45.778Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_d1699329-95b8-4915-960c-429a80d69f94",
+      "workflow": "workflow_run_5e0aac15-f50e-47a3-89d5-dea99345a616",
+      "next": [],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:02:45.782Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_c1911635-cd85-4d03-bfe2-83af8e44fd2b",
+      "workflow": "workflow_run_5e0aac15-f50e-47a3-89d5-dea99345a616",
+      "next": [],
+      "phase": "finished"
+    },
+    {
+      "time": "2026-12-23T09:02:45.787Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "cycle.completed",
+      "operation": "verified"
+    },
+    {
+      "time": "2026-12-23T09:07:45.810Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_8a25fb03-6348-442e-b688-0001e7a1171a",
+      "workflow": "workflow_run_6b865ab0-2cdc-4561-b07a-a336d062a709",
+      "next": [
+        "scout"
+      ],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:08:02.567Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "scout.scanned",
+      "receipt": {
+        "run": "run_5123e0d0-1a39-4337-a627-a422246b2077",
+        "provider": "ollama/qwen3.5:4b",
+        "tool": "run_regression",
+        "calls": 1,
+        "usage": {
+          "inputTokens": 295,
+          "outputTokens": 15,
+          "totalTokens": 310
+        }
+      },
+      "artifact": "scan-2.tap",
+      "additions": [],
+      "passed": 9,
+      "failures": [],
+      "exit": 0
+    },
+    {
+      "time": "2026-12-23T09:08:02.571Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_3428d6b2-c4cb-4ecb-86db-5a8c84ccd382",
+      "workflow": "workflow_run_6b865ab0-2cdc-4561-b07a-a336d062a709",
+      "next": [
+        "repair"
+      ],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:08:02.575Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_cde603b0-af84-4c07-9d07-ddc2300bcc5a",
+      "workflow": "workflow_run_6b865ab0-2cdc-4561-b07a-a336d062a709",
+      "next": [
+        "guardian"
+      ],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:08:02.579Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_b723188b-514a-4a97-8b3d-33b4e3e78992",
+      "workflow": "workflow_run_6b865ab0-2cdc-4561-b07a-a336d062a709",
+      "next": [
+        "final"
+      ],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:08:02.583Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_ba90f011-4570-480b-907c-7afd647e4b58",
+      "workflow": "workflow_run_6b865ab0-2cdc-4561-b07a-a336d062a709",
+      "next": [],
+      "phase": "after_superstep"
+    },
+    {
+      "time": "2026-12-23T09:08:02.586Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "omega.checkpoint",
+      "checkpoint": "workflow_checkpoint_604cf326-ea48-4b03-9c69-b97c80228d73",
+      "workflow": "workflow_run_6b865ab0-2cdc-4561-b07a-a336d062a709",
+      "next": [],
+      "phase": "finished"
+    },
+    {
+      "time": "2026-12-23T09:08:02.590Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "cycle.completed",
+      "operation": "verified"
+    },
+    {
+      "time": "2026-12-23T09:08:02.597Z",
+      "pid": 8760,
+      "shift": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+      "event": "shift.completed"
+    }
+  ],
+  "earlierAttempt": {
+    "summary": {
+      "id": "02da1912-4b51-45ea-be0c-630298cf2e06",
+      "state": "blocked",
+      "revision": "cb4834b53e27673491f18a64950b3f35b965e726356a44707fec575d73af0961",
+      "started": "2026-12-23T08:54:01.936Z",
+      "deadline": "2026-12-23T09:03:01.936Z",
+      "lastHeartbeat": "2026-12-23T08:55:26.151Z",
+      "ended": "2026-12-23T08:55:26.154Z",
+      "scans": 1,
+      "findings": [
+        "pickupClosed offset 0",
+        "fitsInVan offset 0",
+        "canRetry offset 0"
+      ],
+      "operation": "uncertain",
+      "verifiedLocally": 0,
+      "next": [],
+      "pilot": true,
+      "rehearsal": false,
+      "restarts": 0,
+      "wallMs": 84218,
+      "monitoredMs": 83460,
+      "unmonitoredMs": 758,
+      "heartbeatGaps": 0,
+      "longestHeartbeatMs": 13499,
+      "targetMs": 540000,
+      "durationMet": false,
+      "heartbeats": 16,
+      "recoveries": 0,
+      "repairRequests": 1,
+      "failedCycles": 0,
+      "rejectedSafetyProbes": 0,
+      "guardianRuns": 0
+    },
+    "observations": [
+      {
+        "utc": "2026-12-23T08:53:45.141Z",
+        "observation": "launch",
+        "worker": 30396,
+        "args": [
+          "pilot",
+          "--duration",
+          "9m",
+          "--interval",
+          "5m"
+        ]
+      },
+      {
+        "utc": "2026-12-23T08:55:26.191Z",
+        "observation": "exit",
+        "worker": 30396,
+        "code": 1,
+        "signal": null
+      }
+    ],
+    "timeline": [
+      {
+        "time": "2026-12-23T08:54:35.890Z",
+        "pid": 30396,
+        "shift": "02da1912-4b51-45ea-be0c-630298cf2e06",
+        "event": "scout.scanned",
+        "receipt": {
+          "run": "run_fc1a3b64-79b3-4964-ba0d-e1bfa932c36b",
+          "provider": "ollama/qwen3.5:4b",
+          "tool": "run_regression",
+          "calls": 1,
+          "usage": {
+            "inputTokens": 295,
+            "outputTokens": 15,
+            "totalTokens": 310
+          }
+        },
+        "artifact": "scan-1.tap",
+        "additions": [
+          "pickupClosed offset 0",
+          "fitsInVan offset 0",
+          "canRetry offset 0"
+        ],
+        "passed": 6,
+        "failures": [
+          "pickupClosed offset 0",
+          "fitsInVan offset 0",
+          "canRetry offset 0"
+        ],
+        "exit": 1
+      },
+      {
+        "time": "2026-12-23T08:54:35.900Z",
+        "pid": 30396,
+        "shift": "02da1912-4b51-45ea-be0c-630298cf2e06",
+        "event": "repair.requested",
+        "findings": [
+          "pickupClosed offset 0",
+          "fitsInVan offset 0",
+          "canRetry offset 0"
+        ],
+        "route": {
+          "provider": "ollama",
+          "model": "qwen3.5:4b"
+        }
+      },
+      {
+        "time": "2026-12-23T08:55:26.127Z",
+        "pid": 30396,
+        "shift": "02da1912-4b51-45ea-be0c-630298cf2e06",
+        "event": "repair.uncertain"
+      },
+      {
+        "time": "2026-12-23T08:55:26.154Z",
+        "pid": 30396,
+        "shift": "02da1912-4b51-45ea-be0c-630298cf2e06",
+        "event": "shift.blocked"
+      }
+    ]
+  }
+}

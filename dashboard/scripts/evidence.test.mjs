@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { summarize } from './summarize.mjs'
 import { validatePhase2 } from './validate-phase2.mjs'
+import { validateRecovery, verifyRecovery } from '../../recovery/verify.mjs'
 
 const output = join(import.meta.dirname, '../dist/evidence')
 const reports = JSON.parse(readFileSync(join(output, 'index.json'), 'utf8'))
@@ -86,4 +87,32 @@ test('phase2: missing artifact or tampered attempts are rejected', () => {
   doc.attempts.pop()
   tampered.set('attempts.json', Buffer.from(JSON.stringify(doc)))
   assert.throws(() => validatePhase2(tampered), assert.AssertionError)
+})
+
+test('recovery: built files match the pinned public export and stay outside overnight metrics', () => {
+  const { doc, assets } = verifyRecovery(join(output, 'recovery'))
+  assert.deepEqual(assets, verifyRecovery().assets)
+  assert(!reports.some(report => report.summary.id === doc.id))
+  assert.deepEqual(doc.tests.map(t => t.passed), [6, 9, 9])
+  assert.equal(doc.duplicates, 0)
+  assert.equal(doc.earlierAttempt.summary.operation, 'uncertain')
+})
+
+test('recovery: conflicting observations, replay, PID reuse or missing regression proof cannot pass', () => {
+  const { doc, assets } = verifyRecovery()
+  for (const change of [
+    d => { d.observations.at(-1).proposalSha256 = 'changed' },
+    d => { d.timeline.find(e => e.event === 'omega.resuming').checkpoint = 'different' },
+    d => { d.observations.find(o => o.observation === 'exit').signal = null },
+    d => { d.recoveryPid = d.originalPid },
+    d => { d.timeline.push({ ...d.timeline.find(e => e.event === 'repair.requested'), time: d.ended }) },
+    d => { d.earlierAttempt.summary.state = 'completed' },
+  ]) {
+    const altered = structuredClone(doc)
+    change(altered)
+    assert.throws(() => validateRecovery(altered, assets), assert.AssertionError)
+  }
+  const altered = new Map(assets)
+  altered.set('guardian.tap', assets.get('scan-1.tap'))
+  assert.throws(() => validateRecovery(doc, altered), assert.AssertionError)
 })

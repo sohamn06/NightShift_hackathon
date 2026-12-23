@@ -1,0 +1,23 @@
+{
+  "id": "3c557d88-d47b-4571-83a3-debfd1e2df1b",
+  "files": {
+    "recovery.json": {
+      "exportSha256": "1c4ee067af5a480f5e4381883d0ccfafe48837cca541f06f651f5c368659f8d9"
+    },
+    "REPORT.md": {
+      "exportSha256": "a4621e4a3d5bc90d50202dbaf085d50018cd3b7854e146c17be9a59e12866495"
+    },
+    "scan-1.tap": {
+      "exportSha256": "6402adde4284cdc72718f32cd6a3f78baae27d9f467ddf66a81d60771bb77451"
+    },
+    "guardian.tap": {
+      "exportSha256": "fc005da9a9e517eb243932b7c354ef585304d7087a9c176c57e4a4faef2ae0ba"
+    },
+    "scan-2.tap": {
+      "exportSha256": "ba0154641e4ab2a629d20fb0dfb2df2e0ba7eef5f17b9e1dc2156771d1cd9808"
+    },
+    "candidate.patch": {
+      "exportSha256": "e24d91f38b6d1f98d8e36f5d040948a3bb7ccf2e3ea5442bb4a11dff8c54ff63"
+    }
+  }
+}
